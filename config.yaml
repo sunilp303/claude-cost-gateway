@@ -1,0 +1,19 @@
+# Claude LLM Gateway — configuration
+# All values here can be overridden by environment variables (see .env.example).
+
+# ── Auth ─────────────────────────────────────────────────────────────────────
+# Prefer setting this via ANTHROPIC_API_KEY env var; do NOT commit a real key here.
+anthropic_api_key: ""
+
+# ── Routing ──────────────────────────────────────────────────────────────────
+use_haiku_classifier: true   # fall back to Haiku API call when heuristics are uncertain
+max_escalations: 2           # max quality-driven tier upgrades per request
+
+# ── Cache ─────────────────────────────────────────────────────────────────────
+cache:
+  redis_url: null            # e.g. redis://localhost:6379  (null = in-memory only)
+  exact_ttl: 86400           # seconds — 24 h
+  use_semantic_cache: true
+  semantic_threshold: 0.95   # cosine similarity required for a semantic hit
+  semantic_ttl: 604800       # seconds — 7 days
+  embedding_model: all-MiniLM-L6-v2   # local sentence-transformers model (free)
